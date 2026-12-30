@@ -75,8 +75,19 @@ export OBOL_VALIDATOR_MANAGER_FACTORY_ADDRESS=0x5754C8665B7e7BF15E83fCdF6d963668
 
 # Pull Split Factory Address
 export PULL_SPLIT_FACTORY_ADDRESS=0x6B9118074aB15142d7524E8c4ea8f62A3Bdb98f1
-# https://etherscan.io/address/0x6B9118074aB15142d7524E8c4ea8f62A3Bdb98f1#code
 ```
+
+Before deploying, check both factory addresses on **Hoodi**. The [Chain.Love](https://eth.chain.love/toolbox/explorers) Ethereum explorer directory distinguishes Hoodi from mainnet. A contract page on mainnet does not confirm a deployment at the same address on Hoodi.
+
+Use the same RPC URL as the deployment commands for these read-only checks:
+
+```sh
+cast chain-id --rpc-url "$RPC_URL"
+cast code "$OBOL_VALIDATOR_MANAGER_FACTORY_ADDRESS" --rpc-url "$RPC_URL"
+cast code "$PULL_SPLIT_FACTORY_ADDRESS" --rpc-url "$RPC_URL"
+```
+
+Expect chain ID `560048` and nonempty bytecode for both factories. If either returns `0x`, stop and check the network and address. Code presence alone does not verify the contract's identity.
 
 #### Fee Splitting
 
